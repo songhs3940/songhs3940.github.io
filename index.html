@@ -276,6 +276,69 @@
     footer .info { grid-template-columns: 1fr; }
     .mobile-bar { display: grid; }
   }
+
+  /* 홈 첫 화면 의뢰 양식 */
+  .hero-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,460px); gap:20px 48px; align-items:start; }
+  .hero-grid .hero-text { grid-column:1; }
+  .hero-grid .hero-cta, .hero-grid .stats { grid-column:1; }
+  .hero-grid #ask { grid-column:2; grid-row:1 / span 3; }
+  #ask { background:#fff; color:var(--ink); border-radius:18px; padding:20px 18px 18px; box-shadow:0 18px 50px rgba(0,0,0,.28); scroll-margin-top:80px; }
+  #ask > h2 { margin:0 0 2px; font-size:22px; color:var(--navy); letter-spacing:-.02em; }
+  #ask > p.sub { margin:0 0 10px; color:var(--muted); font-size:14.5px; }
+  #ask .rq-part { border-top:1px solid var(--line); padding:14px 0 4px; }
+  #ask h3 { margin:0 0 10px; font-size:16px; color:var(--navy); }
+  #ask .rq-seg { display:grid; grid-template-columns:repeat(var(--n,2),minmax(0,1fr)); gap:8px; }
+  #ask .rq-seg input { position:absolute; opacity:0; pointer-events:none; }
+  #ask .rq-seg label { display:block; text-align:center; padding:11px 4px; border:1.5px solid var(--line); border-radius:10px; font-weight:700; font-size:15px; cursor:pointer; background:#fff; }
+  #ask .rq-seg input:checked + label { border-color:var(--navy); background:var(--navy); color:#fff; }
+  #ask .rq-seg input:focus-visible + label { outline:3px solid #ffb27a; outline-offset:2px; }
+  #ask .rq-field { margin-top:12px; }
+  #ask .rq-field > label, #ask .rq-field > .rq-lbl, #ask .rq-row2 label { display:block; font-weight:700; font-size:14.5px; margin-bottom:5px; }
+  #ask small { color:var(--muted); font-weight:500; }
+  #ask input[type=text], #ask input[type=tel], #ask textarea { width:100%; font:inherit; font-size:16px; padding:11px 12px; border:1.5px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); }
+  #ask input:focus, #ask textarea:focus { outline:none; border-color:var(--accent); }
+  #ask textarea { min-height:70px; resize:vertical; }
+  #ask .rq-row2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+  #ask .rq-unit { position:relative; }
+  #ask .rq-unit input { padding-right:44px; }
+  #ask .rq-unit span { position:absolute; right:12px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:14px; pointer-events:none; }
+  #ask .rq-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  #ask .rq-chips button { font:inherit; font-size:13.5px; padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:var(--bg-soft); color:var(--navy); cursor:pointer; }
+  #ask .rq-chips button.on { background:#fdeee3; border-color:var(--accent); color:#a44c0c; font-weight:700; }
+  #ask .rq-consent { margin-top:14px; background:var(--bg-soft); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:13.5px; color:#2b3646; }
+  #ask .rq-consent ul { margin:6px 0 8px; padding-left:18px; }
+  #ask .rq-chk { display:flex; gap:8px; align-items:flex-start; font-size:14.5px; font-weight:700; margin-top:8px; cursor:pointer; }
+  #ask .rq-chk input { width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--accent); }
+  #ask .rq-preview { white-space:pre-wrap; background:var(--bg-soft); border:1px dashed #c4ccd8; border-radius:10px; padding:12px; font-size:14px; color:#2b3646; min-height:50px; }
+  #ask .rq-actions { display:grid; gap:9px; }
+  #ask .rq-btn { display:flex; align-items:center; justify-content:center; gap:8px; font:inherit; font-weight:800; font-size:17px; padding:14px; border-radius:12px; border:0; cursor:pointer; text-decoration:none; }
+  #ask .rq-sms { background:var(--accent); color:#fff; }
+  #ask .rq-kakao { background:#fee500; color:#191919; }
+  #ask .rq-copy { background:#fff; color:var(--navy); border:1.5px solid var(--line); font-size:15px; padding:11px; }
+  #ask .rq-note { font-size:13px; color:var(--muted); margin:8px 2px 0; }
+  #ask .rq-pc { display:none; }
+  #ask a { color:var(--navy); }
+  #ask .rq-prog { height:6px; background:var(--line); border-radius:99px; overflow:hidden; margin:4px 0 6px; }
+  #ask .rq-prog span { display:block; height:100%; width:33.4%; background:var(--accent); transition:width .25s; }
+  #ask .rq-stepno { margin:0 0 6px; font-size:13.5px; font-weight:700; color:var(--navy); }
+  #ask .rq-nav { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:10px; margin-top:16px; }
+  #ask .rq-nav button { font:inherit; font-weight:800; font-size:16.5px; min-height:50px; border-radius:12px; cursor:pointer; }
+  #ask .rq-next { background:var(--navy); color:#fff; border:0; grid-column:2; }
+  #ask .rq-prev { background:#fff; color:var(--navy); border:1.5px solid var(--line); }
+  @media (prefers-reduced-motion:reduce) { #ask .rq-prog span { transition:none; } }
+  .rq-toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:var(--navy); color:#fff; padding:12px 18px; border-radius:10px; font-size:15px; opacity:0; transition:opacity .2s; pointer-events:none; max-width:92vw; text-align:center; z-index:100; }
+  .rq-toast.show { opacity:1; }
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns:minmax(0,1fr); }
+    .hero-grid #ask { grid-column:1; grid-row:auto; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top:28px; }
+    .hero .eyebrow { margin-bottom:12px; }
+    .hero h1 { font-size:26px; margin-bottom:14px; }
+    .hero p.lead { display:none; }
+    #ask { padding:18px 14px 16px; }
+  }
 </style>
 </head>
 <body>
@@ -289,7 +352,7 @@
       공장서구공인중개사사무소
     </a>
     <nav class="nav-links">
-      <a href="request/">물건 의뢰</a>
+      <a href="#ask">물건 의뢰</a>
       <a href="#channels">블로그·유튜브</a>
       <a href="#service">업무 분야</a>
       <a href="#check">계약 전 체크</a>
@@ -302,10 +365,135 @@
 </header>
 
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
     <span class="eyebrow">인천 서해구 · 검단구 공장 · 창고 · 산업용지 전문</span>
     <h1>공장 거래는<br><em>인허가 검토</em>부터 시작합니다</h1>
     <p class="lead">공장등록 가능 여부, 용도지역, 위반건축물, 전력 용량까지 계약 전에 먼저 확인합니다. 24년 경력의 공인중개사가 매매·임대의 처음부터 잔금까지 함께합니다.</p>
+    </div>
+    <div id="ask">
+      <h2>찾는 공장 조건, 여기서 바로 적어 보내세요</h2>
+      <p class="sub">아는 칸만 채우면 문자나 카카오톡으로 바로 의뢰됩니다.</p>
+            <div class="rq-prog" aria-hidden="true"><span id="rqBar"></span></div>
+      <p class="rq-stepno" id="rqNo">1 / 3 단계 · 찾는 물건</p>
+      <form id="rqf" onsubmit="return false">
+    <div class="rq-step" data-step="1">
+    <div class="rq-part">
+      <h3>어떤 의뢰인가요?</h3>
+      <div class="rq-seg" style="--n:2">
+        <input type="radio" name="kind" id="k1" value="구해요" checked><label for="k1">🔍 물건을 찾아요</label>
+        <input type="radio" name="kind" id="k2" value="내놓아요"><label for="k2">🏭 물건을 내놓아요</label>
+      </div>
+      <div class="rq-field">
+        <span class="rq-lbl">거래 형태</span>
+        <div class="rq-seg" style="--n:2">
+          <input type="radio" name="deal" id="d1" value="임대" checked><label for="d1">임대</label>
+          <input type="radio" name="deal" id="d2" value="매매"><label for="d2">매매</label>
+        </div>
+      </div>
+      <div class="rq-field">
+        <span class="rq-lbl">물건 종류</span>
+        <div class="rq-seg" style="--n:4">
+          <input type="radio" name="type" id="t1" value="공장" checked><label for="t1">공장</label>
+          <input type="radio" name="type" id="t2" value="창고"><label for="t2">창고</label>
+          <input type="radio" name="type" id="t3" value="토지"><label for="t3">토지</label>
+          <input type="radio" name="type" id="t4" value="기타"><label for="t4">기타</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="rq-part">
+      <h3>위치와 규모</h3>
+      <div class="rq-field">
+        <label for="loc" id="locLabel">희망 위치</label>
+        <input type="text" id="loc" placeholder="예: 가좌동, 석남동 인근">
+        <div class="rq-chips" id="locChips">
+          <button type="button">가좌동</button><button type="button">석남동</button><button type="button">원창동</button>
+          <button type="button">북항</button><button type="button">도화동</button><button type="button">검단·오류동</button><button type="button">위치 무관</button>
+        </div>
+      </div>
+      <div class="rq-field rq-row2">
+        <div><label for="land">대지 <small>(평)</small></label><div class="rq-unit"><input type="text" inputmode="decimal" id="land" placeholder="예: 300"><span>평</span></div></div>
+        <div><label for="bldg">건물 <small>(평)</small></label><div class="rq-unit"><input type="text" inputmode="decimal" id="bldg" placeholder="예: 150"><span>평</span></div></div>
+      </div>
+      <div class="rq-field">
+        <label for="floor">층수 <small>(원하는 층·건물 층수)</small></label>
+        <input type="text" id="floor" placeholder="예: 1층 단층, 1~2층 / 2층 건물">
+      </div>
+    </div>
+
+      <div class="rq-nav"><span></span><button type="button" class="rq-next" data-go="2">다음</button></div>
+    </div>
+    <div class="rq-step" data-step="2" hidden>
+    <div class="rq-part">
+      <h3>설비와 조건</h3>
+      <div class="rq-field rq-row2">
+        <div><label for="power">전기 <small>(kW)</small></label><div class="rq-unit"><input type="text" inputmode="decimal" id="power" placeholder="예: 100"><span>kW</span></div></div>
+        <div><label for="height">층고 <small>(m)</small></label><div class="rq-unit"><input type="text" inputmode="decimal" id="height" placeholder="예: 8"><span>m</span></div></div>
+      </div>
+      <div class="rq-field rq-row2">
+        <div><label for="hoist">호이스트 <small>(톤)</small></label><div class="rq-unit"><input type="text" inputmode="decimal" id="hoist" placeholder="예: 2.8"><span>톤</span></div></div>
+        <div><label for="biz">업종 <small>(사용 용도)</small></label><input type="text" id="biz" placeholder="예: 금속가공"></div>
+      </div>
+      <div class="rq-field" id="priceLease">
+        <div class="rq-row2">
+          <div><label for="deposit" id="depLabel">보증금 <small>(만원)</small></label><input type="text" inputmode="numeric" id="deposit" placeholder="예: 5000"></div>
+          <div><label for="rent" id="rentLabel">월세 <small>(만원)</small></label><input type="text" inputmode="numeric" id="rent" placeholder="예: 300"></div>
+        </div>
+      </div>
+      <div class="rq-field" id="priceSale" hidden>
+        <label for="price" id="priceLabel">매매 예산 <small>(억원)</small></label>
+        <input type="text" inputmode="decimal" id="price" placeholder="예: 20">
+      </div>
+      <div class="rq-field">
+        <label for="when" id="whenLabel">입주 희망 시기</label>
+        <input type="text" id="when" placeholder="예: 3개월 이내, 협의">
+      </div>
+      <div class="rq-field">
+        <label for="etc">그 밖에 원하는 조건 <small>(선택)</small></label>
+        <textarea id="etc" placeholder="예: 대형 트레일러 진입, 사무실·기숙사 필요, 공장등록 필수"></textarea>
+      </div>
+    </div>
+
+      <div class="rq-nav"><button type="button" class="rq-prev" data-go="1">이전</button><button type="button" class="rq-next" data-go="3">다음</button></div>
+    </div>
+    <div class="rq-step" data-step="3" hidden>
+    <div class="rq-part">
+      <h3>연락처</h3>
+      <div class="rq-field rq-row2">
+        <div><label for="name">성함·회사명 <small>(선택)</small></label><input type="text" id="name" placeholder="예: 홍길동 / OO산업"></div>
+        <div><label for="phone">연락받을 번호</label><input type="tel" id="phone" placeholder="010-0000-0000"></div>
+      </div>
+      <div class="rq-consent">
+        <b>개인정보 수집·이용 안내</b>
+        <ul>
+          <li><b>목적</b>: 의뢰하신 물건의 상담·소개와 연락</li>
+          <li><b>항목</b>: 연락처(필수), 성함·회사명(선택), 의뢰 조건</li>
+          <li><b>보유기간</b>: 상담이 끝난 뒤 1년, 삭제를 요청하시면 바로 파기</li>
+          <li><b>거부 권리</b>: 동의하지 않으셔도 됩니다. 다만 연락처를 받지 못하면 회신이 어려우니 전화(032-582-0064)로 상담해 주세요.</li>
+        </ul>
+        <label class="rq-chk"><input type="checkbox" id="agree"> 위 내용에 동의합니다 <small>(필수)</small></label>
+        <label class="rq-chk"><input type="checkbox" id="agreeAd"> 조건에 맞는 새 물건이 나오면 문자·카톡으로 소개받겠습니다 <small>(선택)</small></label>
+        <p class="rq-note" style="margin-top:6px"><a href="privacy/">개인정보처리방침 보기</a></p>
+      </div>
+    </div>
+
+    <div class="rq-part">
+      <h3>보낼 내용 미리보기</h3>
+      <div class="rq-preview" id="preview" aria-live="polite"></div>
+      <div class="rq-actions" style="margin-top:14px">
+        <a class="rq-btn rq-sms" id="smsBtn" href="#">📱 문자로 의뢰하기</a>
+        <button type="button" class="rq-btn rq-kakao" id="kakaoBtn">💬 카카오톡으로 의뢰하기</button>
+        <button type="button" class="rq-btn rq-copy" id="copyBtn">📋 내용만 복사하기</button>
+      </div>
+      <p class="rq-note"><b>카카오톡</b>: 버튼을 누르면 내용이 자동 복사되고 상담 채팅방이 열립니다. 채팅창에 <b>붙여넣기</b>만 하시면 됩니다.</p>
+      <p class="rq-note rq-pc" id="pcNote">PC에서는 문자 보내기가 열리지 않을 수 있습니다. 카카오톡이나 전화(032-582-0064)를 이용해 주세요.</p>
+      <p class="rq-note">입력하신 내용은 이 페이지에 저장되지 않으며, 고객님이 직접 보내시는 문자나 카카오톡으로만 저희 사무소에 전달됩니다.</p>
+    </div>
+        <div class="rq-nav"><button type="button" class="rq-prev" data-go="2">이전</button></div>
+    </div>
+</form>
+    </div>
     <div class="hero-cta">
       <a class="btn btn-accent" href="tel:0325820064">📞 032-582-0064</a>
       <a class="btn btn-ghost" href="tel:01071110064">📱 010-7111-0064</a>
@@ -485,7 +673,7 @@
       <a class="btn btn-accent" href="tel:0325820064">📞 전화 상담</a>
       <a class="btn btn-ghost" href="tel:01071110064">📱 010-7111-0064</a>
       <a class="btn btn-kakao" href="https://pf.kakao.com/_IheUn" target="_blank" rel="noopener">💬 카카오톡 상담</a>
-      <a class="btn btn-ghost" href="request/">📝 물건 의뢰하기</a>
+      <a class="btn btn-ghost" href="#ask">📝 물건 의뢰하기</a>
     </div>
   </div>
 </section>
@@ -517,5 +705,116 @@
   <a class="btn btn-kakao" href="https://pf.kakao.com/_IheUn" target="_blank" rel="noopener">💬 카톡</a>
 </div>
 
+<div class="rq-toast" id="rqToast" role="status"></div>
+<script>
+(function(){
+  var SMS_TO = '01071110064';
+  var KAKAO_CHAT = 'https://pf.kakao.com/_IheUn/chat';
+  var $ = function(id){ return document.getElementById(id); };
+  var val = function(id){ return ($(id).value || '').trim(); };
+  var radio = function(n){ var e = document.querySelector('input[name="'+n+'"]:checked'); return e ? e.value : ''; };
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
+  if (!isMobile) $('pcNote').style.display = 'block';
+
+  function relabel(){
+    var sell = radio('kind') === '내놓아요';
+    var sale = radio('deal') === '매매';
+    $('locLabel').textContent = sell ? '물건 소재지 (동·인근)' : '희망 위치';
+    $('loc').placeholder = sell ? '예: 가좌동 OO사거리 인근' : '예: 가좌동, 석남동 인근';
+    $('priceLease').hidden = sale; $('priceSale').hidden = !sale;
+    $('priceLabel').innerHTML = (sell ? '희망 매매가' : '매매 예산') + ' <small>(억원)</small>';
+    $('depLabel').innerHTML = (sell ? '희망 보증금' : '보증금 예산') + ' <small>(만원)</small>';
+    $('rentLabel').innerHTML = (sell ? '희망 월세' : '월세 예산') + ' <small>(만원)</small>';
+    $('whenLabel').textContent = sell ? '입주(명도) 가능 시기' : '입주 희망 시기';
+  }
+
+  function build(){
+    var sell = radio('kind') === '내놓아요', sale = radio('deal') === '매매';
+    var L = [];
+    L.push('[물건 의뢰] ' + (sell ? '내놓아요' : '찾아요') + ' / ' + radio('type') + ' ' + radio('deal'));
+    var add = function(label, v, unit){ if (v) L.push('· ' + label + ': ' + v + (unit || '')); };
+    add(sell ? '소재지' : '희망 위치', val('loc'));
+    add('대지', val('land'), '평'); add('건물', val('bldg'), '평');
+    add('전기', val('power'), 'kW'); add('층고', val('height'), 'm'); add('호이스트', val('hoist'), '톤');
+    add('업종', val('biz')); add('층수', val('floor'));
+    if (sale) add(sell ? '희망 매매가' : '매매 예산', val('price'), '억원');
+    else { add(sell ? '희망 보증금' : '보증금', val('deposit'), '만원'); add(sell ? '희망 월세' : '월세', val('rent'), '만원'); }
+    add(sell ? '명도 가능' : '입주 희망', val('when'));
+    add('기타', val('etc'));
+    add('성함', val('name')); add('연락처', val('phone'));
+    L.push('· 개인정보 수집·이용: ' + ($('agree').checked ? '동의' : '미동의'));
+    L.push('· 새 물건 소개 수신: ' + ($('agreeAd').checked ? '동의' : '미동의'));
+    return L.join('\n');
+  }
+
+  function refresh(){
+    relabel();
+    var t = build();
+    $('preview').textContent = t;
+    var body = encodeURIComponent(t);
+    $('smsBtn').href = 'sms:' + SMS_TO + (isIOS ? '&' : '?') + 'body=' + body;
+  }
+
+  function toast(m){ var e = $('rqToast'); e.textContent = m; e.classList.add('show'); clearTimeout(e._t); e._t = setTimeout(function(){ e.classList.remove('show'); }, 2600); }
+
+  function copy(t){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).then(function(){ return true; }, function(){ return fallback(t); });
+    return Promise.resolve(fallback(t));
+  }
+  function fallback(t){
+    var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly',''); a.style.position = 'fixed'; a.style.top = '-1000px';
+    document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(a); return ok;
+  }
+
+  function needPhone(){
+    if (!val('phone')) { toast('연락받을 번호를 입력해 주세요'); $('phone').focus(); return true; }
+    if (!$('agree').checked) { toast('개인정보 수집·이용에 동의해 주셔야 회신드릴 수 있습니다'); $('agree').focus(); return true; }
+    return false;
+  }
+
+  document.querySelectorAll('#rqf input, #rqf textarea').forEach(function(el){ el.addEventListener('input', refresh); el.addEventListener('change', refresh); });
+  document.querySelectorAll('#locChips button').forEach(function(b){
+    b.addEventListener('click', function(){
+      b.classList.toggle('on');
+      var on = Array.prototype.map.call(document.querySelectorAll('#locChips button.on'), function(x){ return x.textContent; });
+      $('loc').value = on.join(', '); refresh();
+    });
+  });
+  $('smsBtn').addEventListener('click', function(e){
+    if (needPhone()) { e.preventDefault(); return; }
+    if (!isMobile) { e.preventDefault(); copy(build()).then(function(){ toast('PC에서는 문자가 열리지 않습니다. 내용을 복사했으니 카카오톡으로 보내 주세요.'); }); }
+  });
+  $('kakaoBtn').addEventListener('click', function(){
+    if (needPhone()) return;
+    var w = window.open('', '_blank');
+    copy(build()).then(function(ok){
+      toast(ok ? '내용을 복사했습니다. 채팅창에 붙여넣기 해 주세요.' : '복사에 실패했습니다. 미리보기 내용을 길게 눌러 복사해 주세요.');
+      if (w) w.location.href = KAKAO_CHAT; else location.href = KAKAO_CHAT;
+    });
+  });
+  $('copyBtn').addEventListener('click', function(){ copy(build()).then(function(ok){ toast(ok ? '복사했습니다.' : '복사에 실패했습니다. 미리보기를 길게 눌러 복사해 주세요.'); }); });
+  refresh();
+})();
+</script>
+
+<script>
+{
+  const names = ['', '찾는 물건', '설비와 조건', '연락처와 보내기'];
+  const steps = document.querySelectorAll('#ask .rq-step');
+  const go = n => {
+    steps.forEach(el => { el.hidden = el.dataset.step != n; });
+    document.getElementById('rqBar').style.width = (n / 3 * 100) + '%';
+    document.getElementById('rqNo').textContent = n + ' / 3 단계 · ' + names[n];
+    const box = document.getElementById('ask');
+    if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  document.getElementById('ask').addEventListener('click', e => {
+    const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go);
+  });
+}
+</script>
 </body>
 </html>
