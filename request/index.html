@@ -55,6 +55,12 @@
   .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--navy); color:#fff; padding:12px 18px; border-radius:10px; font-size:15px; opacity:0; transition:opacity .2s; pointer-events:none; max-width:92vw; text-align:center; }
   .toast.show { opacity:1; }
   .pc-only { display:none; }
+  .consent { margin-top:16px; background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:14px; font-size:14px; color:#2b3646; }
+  .consent ul { margin:8px 0 10px; padding-left:18px; }
+  .consent li { margin:2px 0; }
+  .chk { display:flex; gap:8px; align-items:flex-start; font-size:15px; font-weight:700; margin-top:8px; cursor:pointer; }
+  .chk input { width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--accent); }
+  .chk small { color:var(--muted); font-weight:500; }
   footer { text-align:center; color:var(--muted); font-size:13px; padding:10px 16px 30px; }
   footer b { color:var(--ink); }
 </style>
@@ -115,6 +121,10 @@
         <div><label for="hoist">호이스트 <small>(톤)</small></label><div class="unit"><input type="text" inputmode="decimal" id="hoist" placeholder="예: 2.8"><span>톤</span></div></div>
         <div><label for="biz">업종 <small>(사용 용도)</small></label><input type="text" id="biz" placeholder="예: 금속가공"></div>
       </div>
+      <div class="field">
+        <label for="floor">층수 <small>(원하는 층·건물 층수)</small></label>
+        <input type="text" id="floor" placeholder="예: 1층 단층, 1~2층 / 2층 건물">
+      </div>
     </div>
 
     <div class="card">
@@ -145,6 +155,18 @@
         <div><label for="name">성함·회사명 <small>(선택)</small></label><input type="text" id="name" placeholder="예: 홍길동 / OO산업"></div>
         <div><label for="phone">연락받을 번호</label><input type="tel" id="phone" placeholder="010-0000-0000"></div>
       </div>
+      <div class="consent">
+        <b>개인정보 수집·이용 안내</b>
+        <ul>
+          <li><b>목적</b>: 의뢰하신 물건의 상담·소개와 연락</li>
+          <li><b>항목</b>: 연락처(필수), 성함·회사명(선택), 의뢰 조건</li>
+          <li><b>보유기간</b>: 상담이 끝난 뒤 1년, 삭제를 요청하시면 바로 파기</li>
+          <li><b>거부 권리</b>: 동의하지 않으셔도 됩니다. 다만 연락처를 받지 못하면 회신이 어려우니 전화(032-582-0064)로 상담해 주세요.</li>
+        </ul>
+        <label class="chk"><input type="checkbox" id="agree"> 위 내용에 동의합니다 <small>(필수)</small></label>
+        <label class="chk"><input type="checkbox" id="agreeAd"> 조건에 맞는 새 물건이 나오면 문자·카톡으로 소개받겠습니다 <small>(선택)</small></label>
+        <p class="note" style="margin-top:6px"><a href="../privacy/">개인정보처리방침 보기</a></p>
+      </div>
     </div>
 
     <div class="card">
@@ -157,7 +179,7 @@
       </div>
       <p class="note"><b>카카오톡</b>: 버튼을 누르면 내용이 자동 복사되고 상담 채팅방이 열립니다. 채팅창에 <b>붙여넣기</b>만 하시면 됩니다.</p>
       <p class="note pc-only" id="pcNote">PC에서는 문자 보내기가 열리지 않을 수 있습니다. 카카오톡이나 전화(032-582-0064)를 이용해 주세요.</p>
-      <p class="note">입력하신 내용은 이 페이지에 저장되지 않으며, 고객님의 문자나 카카오톡으로만 전송됩니다.</p>
+      <p class="note">입력하신 내용은 이 페이지에 저장되지 않으며, 고객님이 직접 보내시는 문자나 카카오톡으로만 저희 사무소에 전달됩니다.</p>
     </div>
   </form>
 </main>
@@ -202,12 +224,14 @@
     add(sell ? '소재지' : '희망 위치', val('loc'));
     add('대지', val('land'), '평'); add('건물', val('bldg'), '평');
     add('전기', val('power'), 'kW'); add('층고', val('height'), 'm'); add('호이스트', val('hoist'), '톤');
-    add('업종', val('biz'));
+    add('업종', val('biz')); add('층수', val('floor'));
     if (sale) add(sell ? '희망 매매가' : '매매 예산', val('price'), '억원');
     else { add(sell ? '희망 보증금' : '보증금', val('deposit'), '만원'); add(sell ? '희망 월세' : '월세', val('rent'), '만원'); }
     add(sell ? '명도 가능' : '입주 희망', val('when'));
     add('기타', val('etc'));
     add('성함', val('name')); add('연락처', val('phone'));
+    L.push('· 개인정보 수집·이용: ' + ($('agree').checked ? '동의' : '미동의'));
+    L.push('· 새 물건 소개 수신: ' + ($('agreeAd').checked ? '동의' : '미동의'));
     return L.join('\n');
   }
 
@@ -233,6 +257,7 @@
 
   function needPhone(){
     if (!val('phone')) { toast('연락받을 번호를 입력해 주세요'); $('phone').focus(); return true; }
+    if (!$('agree').checked) { toast('개인정보 수집·이용에 동의해 주셔야 회신드릴 수 있습니다'); $('agree').focus(); return true; }
     return false;
   }
 
