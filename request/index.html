@@ -289,6 +289,15 @@
   });
   $('copyBtn').addEventListener('click', function(){ copy(build()).then(function(ok){ toast(ok ? '복사했습니다.' : '복사에 실패했습니다. 미리보기를 길게 눌러 복사해 주세요.'); }); });
     // 바로 접수: 구글 시트 + Gmail 알림 (ENDPOINT가 비어 있으면 버튼을 숨김)
+  // 연락처를 010-1234-5678 꼴로 맞춰 보냄 (구글 시트가 숫자로 읽어 앞자리 0을 지우지 않게)
+  function telFmt(v) {
+    var d = String(v || '').replace(/\D/g, '');
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10 && d.slice(0, 2) === '02') return '02-' + d.slice(2, 6) + '-' + d.slice(6);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    if (d.length === 9 && d.slice(0, 2) === '02') return '02-' + d.slice(2, 5) + '-' + d.slice(5);
+    return v;
+  }
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyiMUn92drPur20QfnPxZtCfDTn_Mjn9InmTWvsXSvhENXEHkA-EcS-SU-gXKo-EVwk/exec';
   var sendBtn = $('sendBtn');
   if (ENDPOINT) {
@@ -303,7 +312,7 @@
       loc: val('loc'), land: val('land'), bldg: val('bldg'), floor: val('floor'),
       height: val('height'), power: val('power'), hoist: val('hoist'), biz: val('biz'),
       price: sale ? val('price') : '', deposit: sale ? '' : val('deposit'), rent: sale ? '' : val('rent'),
-      when: val('when'), etc: val('etc'), name: val('name'), phone: val('phone'),
+      when: val('when'), etc: val('etc'), name: val('name'), phone: telFmt(val('phone')),
       agree: $('agree').checked ? '동의' : '미동의', agreeAd: $('agreeAd').checked ? '동의' : '미동의',
       page: location.pathname, text: build()
     };
