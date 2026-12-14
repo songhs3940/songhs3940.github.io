@@ -63,6 +63,9 @@
   .chk small { color:var(--muted); font-weight:500; }
   footer { text-align:center; color:var(--muted); font-size:13px; padding:10px 16px 30px; }
   footer b { color:var(--ink); }
+  .btn-send { background:var(--navy, #14233c); color:#fff; }
+  .btn-send[disabled] { opacity:.75; cursor:default; }
+  .btn[hidden], .note[hidden] { display:none; }
 </style>
 </head>
 <body>
@@ -75,6 +78,7 @@
 
 <main class="wrap">
   <form id="f" onsubmit="return false">
+        <input type="text" id="hpField" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div class="card">
       <h2>1. 어떤 의뢰인가요?</h2>
       <div class="seg" style="--n:2">
@@ -173,13 +177,15 @@
       <h2>보낼 내용 미리보기</h2>
       <div class="preview" id="preview" aria-live="polite"></div>
       <div class="actions" style="margin-top:14px">
+        <button type="button" class="btn btn-send" id="sendBtn" hidden>📨 바로 접수하기</button>
         <a class="btn btn-sms" id="smsBtn" href="#">📱 문자로 의뢰하기</a>
         <button type="button" class="btn btn-kakao" id="kakaoBtn">💬 카카오톡으로 의뢰하기</button>
         <button type="button" class="btn btn-copy" id="copyBtn">📋 내용만 복사하기</button>
       </div>
       <p class="note"><b>카카오톡</b>: 버튼을 누르면 내용이 자동 복사되고 상담 채팅방이 열립니다. 채팅창에 <b>붙여넣기</b>만 하시면 됩니다.</p>
       <p class="note pc-only" id="pcNote">PC에서는 문자 보내기가 열리지 않을 수 있습니다. 카카오톡이나 전화(032-582-0064)를 이용해 주세요.</p>
-      <p class="note">입력하신 내용은 이 페이지에 저장되지 않으며, 고객님이 직접 보내시는 문자나 카카오톡으로만 저희 사무소에 전달됩니다.</p>
+      <p class="note" id="noteLocal">입력하신 내용은 이 페이지에 저장되지 않으며, 고객님이 직접 보내시는 문자나 카카오톡으로만 저희 사무소에 전달됩니다.</p>
+      <p class="note" id="noteSend" hidden><b>바로 접수하기</b>로 보내신 내용은 저희 사무소의 구글 계정(구글 시트·Gmail)에 보관되어 상담과 회신에만 쓰입니다. 구글에 보관되는 것을 원하지 않으시면 문자·카카오톡·전화로 의뢰해 주세요. <a href="../privacy/">개인정보처리방침</a></p>
     </div>
   </form>
 </main>
@@ -282,6 +288,39 @@
     });
   });
   $('copyBtn').addEventListener('click', function(){ copy(build()).then(function(ok){ toast(ok ? '복사했습니다.' : '복사에 실패했습니다. 미리보기를 길게 눌러 복사해 주세요.'); }); });
+    // 바로 접수: 구글 시트 + Gmail 알림 (ENDPOINT가 비어 있으면 버튼을 숨김)
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyiMUn92drPur20QfnPxZtCfDTn_Mjn9InmTWvsXSvhENXEHkA-EcS-SU-gXKo-EVwk/exec';
+  var sendBtn = $('sendBtn');
+  if (ENDPOINT) {
+    sendBtn.hidden = false;
+    var nl = $('noteLocal'), ns = $('noteSend');
+    if (nl) nl.hidden = true; if (ns) ns.hidden = false;
+  }
+  function payload(){
+    var sale = radio('deal') === '매매';
+    return {
+      hp: val('hpField'), kind: radio('kind'), type: radio('type'), deal: radio('deal'),
+      loc: val('loc'), land: val('land'), bldg: val('bldg'), floor: val('floor'),
+      height: val('height'), power: val('power'), hoist: val('hoist'), biz: val('biz'),
+      price: sale ? val('price') : '', deposit: sale ? '' : val('deposit'), rent: sale ? '' : val('rent'),
+      when: val('when'), etc: val('etc'), name: val('name'), phone: val('phone'),
+      agree: $('agree').checked ? '동의' : '미동의', agreeAd: $('agreeAd').checked ? '동의' : '미동의',
+      page: location.pathname, text: build()
+    };
+  }
+  sendBtn.addEventListener('click', function(){
+    if (!ENDPOINT || sendBtn.disabled) return;
+    if (needPhone()) return;
+    sendBtn.disabled = true; sendBtn.textContent = '보내는 중…';
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload()) })
+      .then(function(){
+        sendBtn.textContent = '✅ 접수됐습니다';
+        toast('접수됐습니다. 확인하는 대로 연락드리겠습니다.');
+      }, function(){
+        sendBtn.disabled = false; sendBtn.textContent = '📨 바로 접수하기';
+        toast('접수가 안 됐습니다. 문자나 카카오톡으로 보내 주세요.');
+      });
+  });
   refresh();
 })();
 </script>
