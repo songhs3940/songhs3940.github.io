@@ -204,6 +204,18 @@
   var KAKAO_CHAT = 'https://pf.kakao.com/_IheUn/chat';
   var $ = function(id){ return document.getElementById(id); };
   var val = function(id){ return ($(id).value || '').trim(); };
+  // 금액을 원 단위로 적어도 억원·만원으로 맞춤 (예: 2000000000 → 20, 30000000 → 3000)
+  function amt(id) {
+    var raw = val(id), s = raw.replace(/[,\s]/g, ''), eok = id === 'price', won = false;
+    if (eok && /억원?$/.test(s)) s = s.replace(/억원?$/, '');
+    else if (!eok && /만원?$/.test(s)) s = s.replace(/만원?$/, '');
+    else if (/원$/.test(s)) { s = s.replace(/원$/, ''); won = true; }
+    if (!/^\d+(\.\d+)?$/.test(s)) return raw;
+    var n = parseFloat(s);
+    if (eok) { if (won || n >= 1e7) n = n / 1e8; else if (n >= 1e4) n = n / 1e4; }
+    else if (won || n >= 1e5) n = n / 1e4;
+    return String(Math.round(n * 100) / 100);
+  }
   var radio = function(n){ var e = document.querySelector('input[name="'+n+'"]:checked'); return e ? e.value : ''; };
   var ua = navigator.userAgent || '';
   var isIOS = /iPhone|iPad|iPod/i.test(ua);
@@ -231,8 +243,8 @@
     add('대지', val('land'), '평'); add('건물', val('bldg'), '평');
     add('전기', val('power'), 'kW'); add('층고', val('height'), 'm'); add('호이스트', val('hoist'), '톤');
     add('업종', val('biz')); add('층수', val('floor'));
-    if (sale) add(sell ? '희망 매매가' : '매매 예산', val('price'), '억원');
-    else { add(sell ? '희망 보증금' : '보증금', val('deposit'), '만원'); add(sell ? '희망 월세' : '월세', val('rent'), '만원'); }
+    if (sale) add(sell ? '희망 매매가' : '매매 예산', amt('price'), '억원');
+    else { add(sell ? '희망 보증금' : '보증금', amt('deposit'), '만원'); add(sell ? '희망 월세' : '월세', amt('rent'), '만원'); }
     add(sell ? '명도 가능' : '입주 희망', val('when'));
     add('기타', val('etc'));
     add('성함', val('name')); add('연락처', val('phone'));
@@ -311,7 +323,7 @@
       hp: val('hpField'), kind: radio('kind'), type: radio('type'), deal: radio('deal'),
       loc: val('loc'), land: val('land'), bldg: val('bldg'), floor: val('floor'),
       height: val('height'), power: val('power'), hoist: val('hoist'), biz: val('biz'),
-      price: sale ? val('price') : '', deposit: sale ? '' : val('deposit'), rent: sale ? '' : val('rent'),
+      price: sale ? amt('price') : '', deposit: sale ? '' : amt('deposit'), rent: sale ? '' : amt('rent'),
       when: val('when'), etc: val('etc'), name: val('name'), phone: telFmt(val('phone')),
       agree: $('agree').checked ? '동의' : '미동의', agreeAd: $('agreeAd').checked ? '동의' : '미동의',
       page: location.pathname, text: build()
