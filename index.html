@@ -250,10 +250,12 @@
   .mobile-bar {
     display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
     background: #fff; border-top: 1px solid var(--line);
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-    gap: 8px; grid-template-columns: 1.4fr 1fr 1fr;
+    padding: 6px 10px calc(6px + min(env(safe-area-inset-bottom), 10px));
+    gap: 6px; grid-template-columns: 1.4fr 1fr 1fr;
+    transition: transform .2s;
   }
-  .mobile-bar .btn { padding: 13px 8px; font-size: 15.5px; }
+  .mobile-bar .btn { padding: 9px 6px; font-size: 14.5px; }
+  .mobile-bar.is-hidden { transform: translateY(110%); }
   .btn-line { background: #fff; color: var(--navy); border: 1px solid var(--line); }
 
   @media (max-width: 960px) {
@@ -705,13 +707,27 @@
   </div>
 </footer>
 
-<div class="mobile-bar">
+<div class="mobile-bar" id="mobileBar">
   <a class="btn btn-accent" href="tel:0325820064">📞 전화 상담</a>
   <a class="btn btn-line" href="tel:01071110064">📱 휴대폰</a>
   <a class="btn btn-kakao" href="https://pf.kakao.com/_IheUn" target="_blank" rel="noopener">💬 카톡</a>
 </div>
 
 <div class="rq-toast" id="rqToast" role="status"></div>
+<script>
+// 첫 화면 의뢰 양식이 보이거나 칸에 글을 적는 동안에는 하단 상담 바를 숨김
+(function(){
+  var bar = document.getElementById('mobileBar'), ask = document.getElementById('ask');
+  if (!bar) return;
+  var askSeen = false, typing = false;
+  function upd(){ bar.classList.toggle('is-hidden', askSeen || typing); }
+  if (ask && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ askSeen = es[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe(ask);
+  }
+  document.addEventListener('focusin', function(e){ if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { typing = true; upd(); } });
+  document.addEventListener('focusout', function(){ typing = false; setTimeout(upd, 50); });
+})();
+</script>
 <script>
 (function(){
   var SMS_TO = '01071110064';
